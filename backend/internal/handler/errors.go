@@ -33,6 +33,11 @@ func unauthorizedError(c *gin.Context) {
 	c.JSON(401, gin.H{"error": "unauthorized"})
 }
 
+// conflictError returns 409 with the given message.
+func conflictError(c *gin.Context, message string) {
+	c.JSON(409, gin.H{"error": message})
+}
+
 // tooManyRequestsError returns 429 and sets Retry-After when available.
 func tooManyRequestsError(c *gin.Context, retryAfterSec int64) {
 	if retryAfterSec > 0 {
