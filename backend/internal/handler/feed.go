@@ -445,7 +445,7 @@ func (h *Handler) refreshAllFeeds(c *gin.Context) {
 	}
 
 	if !h.tryStartRefresh() {
-		c.Status(http.StatusAccepted)
+		conflictError(c, "refresh already in progress")
 		return
 	}
 
